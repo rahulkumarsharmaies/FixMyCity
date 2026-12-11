@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Report and track local civic issues with FixMyCity.">
+  <title>FixMyCity | Smart Civic Complaints</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FixMyCity home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>FixMyCity<small>SMART CIVIC SERVICES</small></span>
+    </a>
+    <div class="topbar-note"><span class="live-dot"></span> Your neighborhood, better every day</div>
+    <a class="topbar-link" id="topbar-report-button" href="#report" hidden>Report an issue <span aria-hidden="true">↗</span></a>
+    <div class="user-controls" id="user-controls" hidden>
+      <span id="user-greeting"></span>
+      <button id="signout-button" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-panel">
+      <p class="eyebrow"><span class="eyebrow-line"></span> FIXMYCITY ACCOUNT</p>
+      <h1 id="auth-title">Welcome back.</h1>
+      <p class="auth-description" id="auth-description">Sign in to report civic issues and track your neighborhood updates.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <form id="login-form">
+        <label class="field-label" for="login-email">Email address</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        <label class="field-label" for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Your password" required>
+        <button class="button button-dark auth-submit" type="submit">Sign in securely <span aria-hidden="true">→</span></button>
+      </form>
+      <form id="register-form" hidden>
+        <label class="field-label" for="register-name">Full name</label>
+        <input id="register-name" name="name" autocomplete="name" maxlength="120" placeholder="Your full name" required>
+        <label class="field-label" for="register-phone">Phone number</label>
+        <input id="register-phone" name="phoneNumber" type="tel" autocomplete="tel" maxlength="32" placeholder="+1 555 010 1234" required>
+        <label class="field-label" for="register-email">Email address</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        <label class="field-label" for="register-password">Password</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required>
+        <button class="button button-dark auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+      <p class="auth-footnote"><span aria-hidden="true">◇</span> Your password is protected and never displayed in your profile.</p>
+    </div>
+    <aside class="auth-visual">
+      <div class="auth-visual-icon">F</div>
+      <p class="eyebrow">A COMMUNITY THAT CARES</p>
+      <h2>Better streets<br>start with us.</h2>
+      <p>Report local issues, keep your tracking code, and follow every update in one place.</p>
+      <div class="auth-visual-bottom"><span class="live-dot"></span> Civic services, connected.</div>
+    </aside>
+  </section>
+
+  <main id="app-shell" hidden>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A better city starts here</p>
+        <h1>See something?<br><span>Let's fix it.</span></h1>
+        <p class="hero-description">Report potholes, overflowing bins, broken streetlights and water leaks. Your report helps the right team take action.</p>
+        <a class="button button-dark" href="#report">Report a civic issue <span aria-hidden="true">→</span></a>
+        <div class="hero-trust"><span aria-hidden="true">✓</span> Track every report from submission to resolution</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a green city neighborhood" role="img">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+        <div class="building building-one"><i></i><i></i><i></i><i></i></div>
+        <div class="building building-two"><i></i><i></i><i></i></div>
+        <div class="tree tree-one"><b></b><i></i></div>
+        <div class="tree tree-two"><b></b><i></i></div>
+        <div class="road"></div>
+        <div class="road-line"></div>
+        <div class="pin pin-one">!</div>
+        <div class="pin pin-two">✓</div>
+        <div class="art-caption"><span class="caption-dot"></span> Small actions. Happier streets.</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Civic service steps">
+      <div><span class="stat-number">01</span><strong>Report</strong><small>Share a photo and location</small></div>
+      <div><span class="stat-number">02</span><strong>Assigned</strong><small>Authorities route the issue</small></div>
+      <div><span class="stat-number">03</span><strong>Resolved</strong><small>Follow progress to the fix</small></div>
+      <div class="status-summary"><span class="summary-icon">↗</span><span><strong id="resolved-count">—</strong><small>issues resolved</small></span></div>
+    </section>
+
+    <section class="work-area" id="report">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> CIVIC ACTION DESK</p>
+          <h2>Make your voice count.</h2>
+        </div>
+        <p>Every useful detail brings your neighborhood one step closer to a solution.</p>
+      </div>
+
+      <nav class="tabs" aria-label="Civic service">
+        <button class="tab active" id="report-tab" data-view="report-view" type="button">New report</button>
+        <button class="tab" id="track-tab" data-view="track-view" type="button">Track a report</button>
+        <button class="tab" id="admin-tab" data-view="authority-view" type="button" hidden>Admin desk</button>
+      </nav>
+
+      <section class="view active" id="report-view">
+        <div class="report-layout">
+          <form id="complaint-form" class="form-card">
+            <div class="card-heading">
+              <span class="step-badge">01</span>
+              <div><h3>Tell us what happened</h3><p>Fields marked <span class="required">*</span> are required.</p></div>
+            </div>
+            <label class="field-label" for="category">Type of issue <span class="required">*</span></label>
+            <select id="category" name="category" required>
+              <option value="Pothole">Road damage / pothole</option>
+              <option value="Garbage">Garbage / overflowing bin</option>
+              <option value="Broken streetlight">Broken streetlight</option>
+              <option value="Water leakage">Water leakage</option>
+              <option value="Other">Other civic issue</option>
+            </select>
+            <label class="field-label" for="description">Describe the issue <span class="required">*</span></label>
+            <textarea id="description" name="description" rows="3" maxlength="2000" placeholder="What did you notice? Add details that could help the response team." required></textarea>
+            <label class="field-label" for="address">Location or nearby landmark</label>
+            <input id="address" name="address" maxlength="500" placeholder="Street, neighborhood, or nearby landmark">
+            <div class="location-row">
+              <button class="button button-outline" id="location-button" type="button"><span aria-hidden="true">◎</span> Use my location</button>
+              <span id="location-status" class="helper-text">GPS is optional. Your browser will ask permission.</span>
+            </div>
+            <div class="coordinates">
+              <label>Latitude<input id="latitude" name="latitude" type="number" step="any" min="-90" max="90" placeholder="—"></label>
+              <label>Longitude<input id="longitude" name="longitude" type="number" step="any" min="-180" max="180" placeholder="—"></label>
+            </div>
+            <label class="field-label" for="photo">Photo of the issue <span class="required">*</span></label>
+            <label class="upload-box" for="photo">
+              <span class="upload-symbol" aria-hidden="true">↑</span>
+              <strong>Choose a photo</strong>
+              <small>JPEG, PNG or WebP · up to 5 MB</small>
+              <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+              <img id="photo-preview" alt="Selected issue photo preview" hidden>
+            </label>
+            <p class="privacy-note"><span aria-hidden="true">◇</span> Your contact details are stored privately and are not shown on public reports.</p>
+            <button class="button button-dark submit-button" type="submit">Submit civic report <span aria-hidden="true">→</span></button>
+            <p id="form-message" class="message" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="aside-column">
+            <div class="how-card">
+              <p class="eyebrow">HOW IT WORKS</p>
+              <h3>From report to repair.</h3>
+              <div class="how-step"><span>1</span><div><strong>Share the details</strong><p>A photo and clear description help identify the issue.</p></div></div>
+              <div class="how-step"><span>2</span><div><strong>Get a tracking code</strong><p>Save your code to check progress any time.</p></div></div>
+              <div class="how-step"><span>3</span><div><strong>See the outcome</strong><p>Follow assignment and resolution updates.</p></div></div>
+            </div>
+            <div class="ai-card">
+              <span class="ai-spark" aria-hidden="true">✳</span>
+              <div><strong>AI-assisted sorting</strong><p>When configured, image AI can suggest a complaint category. You can always review the selected category.</p></div>
+              <span class="ai-tag">OPTIONAL</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="track-view">
+        <div class="track-card">
+          <span class="step-badge">02</span>
+          <div class="track-intro"><h3>Check your report's progress</h3><p>Enter the 12-character tracking code shown after you submit a report.</p></div>
+          <form id="track-form" class="track-form">
+            <label class="sr-only" for="tracking-code">Tracking code</label>
+            <input id="tracking-code" maxlength="12" placeholder="e.g. A1B2C3D4E5F6" required>
+            <button class="button button-dark" type="submit">Find report <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="track-message" class="message" role="status" aria-live="polite"></p>
+          <div id="tracked-report"></div>
+        </div>
+      </section>
+
+      <section class="view" id="authority-view" hidden>
+        <div class="authority-heading"><div><span class="step-badge">03</span><h3>Admin report management</h3></div><p>Administrator access only. Citizen details and uploaded photos are loaded from MySQL.</p></div>
+        <div id="authority-list" class="complaint-list"></div>
+      </section>
+    </section>
+
+    <section class="recent-section">
+      <div class="section-heading compact">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> COMMUNITY UPDATES</p><h2>Recent civic reports.</h2></div>
+        <button class="text-button" id="refresh-button" type="button">Refresh updates <span aria-hidden="true">↻</span></button>
+      </div>
+      <div id="complaint-list" class="complaint-list"></div>
+      <p id="empty-state" class="empty-state" hidden>No reports yet. Be the first to report an issue in your community.</p>
+      <p id="list-message" class="message" role="status"></p>
+    </section>
+
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark">F</span><span>FixMyCity<small>SMART CIVIC SERVICES</small></span></a><span>Built for better neighborhoods.</span><a href="/api/health" target="_blank" rel="noreferrer">System status <span aria-hidden="true">↗</span></a></footer>
+  </main>
+</body>
+</html>
